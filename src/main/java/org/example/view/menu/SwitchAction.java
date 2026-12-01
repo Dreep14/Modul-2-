@@ -15,7 +15,7 @@ public class SwitchAction implements AppCommand {
     private ActionType actionType;
     private JRadioButtonMenuItem radioButton;
 
-    @Override
+
     public void execute() {
         switch (actionType) {
             case DRAW:
