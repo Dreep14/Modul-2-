@@ -2,8 +2,7 @@ package org.example.view;
 
 import org.example.controller.Controller;
 
-import java.awt.Graphics;
-import java.awt.Graphics2D;
+import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
@@ -22,6 +21,10 @@ public class MyPanel extends JPanel implements Observer {
             public void mousePressed(MouseEvent arg0) {
                 controller.mousePressed(arg0.getPoint());
             }
+            @Override
+            public void mouseReleased(MouseEvent e){
+                controller.mouseReleased(e.getPoint());
+            }
         });
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
@@ -39,8 +42,7 @@ public class MyPanel extends JPanel implements Observer {
     }
 
     @Override
-    public void update(Observable o, Object arg) {
+    public void update(Observable o, Object arg){
         repaint();
     }
-
 }

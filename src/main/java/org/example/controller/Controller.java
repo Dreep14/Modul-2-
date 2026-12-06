@@ -95,7 +95,17 @@ public class Controller {
         updateUndoRedo();
     }
     private void updateUndoRedo() {
-        undoAction.setEnabled(undoMachine.isEnableRedo());
-        redoAction.setEnabled(undoMachine.isEnableUndo());
+        undoAction.setEnabled(undoMachine.isEnableUndo());
+        redoAction.setEnabled(undoMachine.isEnableRedo());
+    }
+    public void mouseReleased(Point point){
+        action.mouseReleased(point);
+
+        AppAction completedAction = action.cloneAction();
+
+        if (completedAction != null){
+            undoMachine.add(completedAction);
+        }
+        updateUndoRedo();
     }
 }
