@@ -2,29 +2,20 @@ package org.example.view.menu;
 
 import lombok.AllArgsConstructor;
 import org.example.controller.Controller;
+import org.example.controller.action.AppAction;
 
 import javax.swing.*;
 
 @AllArgsConstructor
 public class SwitchAction implements AppCommand {
-    public enum ActionType {
-        DRAW, MOVE
-    }
 
     private Controller controller;
-    private ActionType actionType;
+    private AppAction action;
     private JRadioButtonMenuItem radioButton;
 
 
     public void execute() {
-        switch (actionType) {
-            case DRAW:
-                controller.switchActionDraw();
-                break;
-            case MOVE:
-                controller.switchActionMove();
-                break;
-        }
+        controller.switchAction(action);
         radioButton.setSelected(true);
     }
 }

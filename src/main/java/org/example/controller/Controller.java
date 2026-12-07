@@ -83,6 +83,10 @@ public class Controller {
         action = new ActionDraw(model, shapeState);
     }
 
+    public void switchAction(AppAction action) {
+        this.action = action;
+    }
+
     public void switchActionMove() {
         action = new ActionMove(model);
     }
@@ -107,5 +111,13 @@ public class Controller {
             undoMachine.add(completedAction);
         }
         updateUndoRedo();
+    }
+
+    public AppAction createActionDraw() {
+        return new ActionDraw(model, shapeState);
+    }
+
+    public AppAction createActionMove() {
+        return new ActionMove(model);
     }
 }

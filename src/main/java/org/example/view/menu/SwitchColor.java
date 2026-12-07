@@ -17,10 +17,16 @@ public class SwitchColor implements AppCommand {
 
     @Override
     public void execute() {
-        radioButton.setSelected(!useDefault || defaultColor != null);
+        if (useDefault) {
+            shapeState.setColor(defaultColor);
+            radioButton.setSelected(true);
+            return;
+        }
 
-        Color color = useDefault ? defaultColor : JColorChooser.showDialog(null, "Выбор цвета", Color.BLACK);
-
-        shapeState.setColor(color != null ? color : defaultColor);
+        Color selectedColor = JColorChooser.showDialog(null, "Выбор цвета", shapeState.getColor());
+        if (selectedColor != null) {
+            shapeState.setColor(selectedColor);
+            radioButton.setSelected(true);
+        }
     }
 }

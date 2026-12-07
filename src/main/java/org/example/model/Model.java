@@ -40,9 +40,12 @@ public class Model extends Observable {
     }
 
     public MyShape findShape(Point point) {
-        return shapeList.stream().filter(p -> p.contains(point))
-                .findFirst()
-                .orElse(null);
+        for (MyShape currentShape : shapeList){
+            if (currentShape != null && currentShape.contains(point)){
+                return currentShape;
+            }
+        }
+        return null;
     }
 
     public void moveShape(MyShape shape, double dx, double dy) {

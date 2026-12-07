@@ -2,6 +2,7 @@ package org.example.view;
 
 import lombok.Setter;
 import org.example.controller.Controller;
+import org.example.controller.action.ActionDraw;
 import org.example.controller.action.AppAction;
 import org.example.view.menu.*;
 import org.example.model.factory.ShapeState;
@@ -63,7 +64,9 @@ public class MenuCreator {
     public JToolBar createToolBar(int orientation) {
         ArrayList<Action> actionArrayList = createToolBarItems();
         JToolBar jToolBar = new JToolBar(orientation);
-        actionArrayList.forEach(jToolBar::add);;
+        for (Action action : actionArrayList){
+            jToolBar.add(action);
+        }
         
         return jToolBar;
     }
@@ -95,12 +98,12 @@ public class MenuCreator {
 
         URL drawUrl = getClass().getClassLoader().getResource("ico/draw_16x16.png");
         ImageIcon drawIco = drawUrl == null ? null : new ImageIcon(drawUrl);
-        AppCommand drawCommand = new SwitchAction(controller, SwitchAction.ActionType.DRAW, drawItem);
+        AppCommand drawCommand = new SwitchAction(controller, controller.createActionDraw(), drawItem);
         menuItems.add(new CommandActionListener("Рисовать", drawIco, drawCommand));
 
         URL moveUrl = getClass().getClassLoader().getResource("ico/move_16x16.png");
         ImageIcon moveIco = moveUrl == null ? null : new ImageIcon(moveUrl);
-        AppCommand moveCommand = new SwitchAction(controller, SwitchAction.ActionType.MOVE, moveItem);
+        AppCommand moveCommand = new SwitchAction(controller, controller.createActionMove(), moveItem);
         menuItems.add(new CommandActionListener("Перемещать", moveIco, moveCommand));
 
         URL rgbUrl = getClass().getClassLoader().getResource("ico/color_16x16.png");
@@ -135,18 +138,18 @@ public class MenuCreator {
         JMenu shapeMenu = new JMenu("Цвет");
 
         JRadioButtonMenuItem redItem = new JRadioButtonMenuItem("Красный", true);
-        redItem.addActionListener(action -> shapeState.setColor(Color.RED));
+        redItem.addActionListener(new CommandActionListener(new SwitchColor(shapeState, true, Color.RED, redItem)));
         shapeMenu.add(redItem);
         group.add(redItem);
 
 
         JRadioButtonMenuItem blueItem = new JRadioButtonMenuItem("Синий", true);
-        blueItem.addActionListener(action -> shapeState.setColor(Color.BLUE));
+        blueItem.addActionListener(new CommandActionListener(new SwitchColor(shapeState, true, Color.BLUE, blueItem)));
         shapeMenu.add(blueItem);
         group.add(blueItem);
 
         rgbItem = new JRadioButtonMenuItem("Выбор цвета");
-        rgbItem.addActionListener(action -> shapeState.setColor(JColorChooser.showDialog(null, "Выбор цвета", Color.BLACK)));
+        rgbItem.addActionListener(new CommandActionListener(new SwitchColor(shapeState, false, Color.BLACK, rgbItem)));
 
         shapeMenu.add(rgbItem);
         group.add(rgbItem);
@@ -176,13 +179,13 @@ public class MenuCreator {
         JMenu actionMenu = new JMenu("Действие");
 
         drawItem = new JRadioButtonMenuItem("Рисовать", true);
-        drawItem.addActionListener(action -> controller.switchActionDraw());
+        drawItem.addActionListener(new CommandActionListener(new SwitchAction(controller, controller.createActionDraw(), drawItem)));
         actionMenu.add(drawItem);
         group.add(drawItem);
 
         moveItem = new JRadioButtonMenuItem("Перемещать");
         moveItem.addActionListener(new CommandActionListener(
-                new SwitchAction(controller, SwitchAction.ActionType.MOVE, moveItem)));
+                new SwitchAction(controller, controller.createActionMove(), moveItem)));
         actionMenu.add(moveItem);
         group.add(moveItem);
 
