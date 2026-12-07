@@ -2,6 +2,7 @@ package org.example.view;
 
 import lombok.Setter;
 import org.example.controller.Controller;
+import org.example.controller.action.ActionDraw;
 import org.example.controller.action.AppAction;
 import org.example.view.menu.*;
 import org.example.model.factory.ShapeState;
@@ -95,12 +96,12 @@ public class MenuCreator {
 
         URL drawUrl = getClass().getClassLoader().getResource("ico/draw_16x16.png");
         ImageIcon drawIco = drawUrl == null ? null : new ImageIcon(drawUrl);
-        AppCommand drawCommand = new SwitchAction(controller, SwitchAction.ActionType.DRAW, drawItem);
+        AppCommand drawCommand = new SwitchAction(controller, controller.createActionDraw(), drawItem);
         menuItems.add(new CommandActionListener("Рисовать", drawIco, drawCommand));
 
         URL moveUrl = getClass().getClassLoader().getResource("ico/move_16x16.png");
         ImageIcon moveIco = moveUrl == null ? null : new ImageIcon(moveUrl);
-        AppCommand moveCommand = new SwitchAction(controller, SwitchAction.ActionType.MOVE, moveItem);
+        AppCommand moveCommand = new SwitchAction(controller, controller.createActionMove(), moveItem);
         menuItems.add(new CommandActionListener("Перемещать", moveIco, moveCommand));
 
         URL rgbUrl = getClass().getClassLoader().getResource("ico/color_16x16.png");
@@ -182,7 +183,7 @@ public class MenuCreator {
 
         moveItem = new JRadioButtonMenuItem("Перемещать");
         moveItem.addActionListener(new CommandActionListener(
-                new SwitchAction(controller, SwitchAction.ActionType.MOVE, moveItem)));
+                new SwitchAction(controller, controller.createActionMove(), moveItem)));
         actionMenu.add(moveItem);
         group.add(moveItem);
 
